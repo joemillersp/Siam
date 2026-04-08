@@ -1,0 +1,6 @@
+@Siam_HostAddress = http://localhost:5256
+
+GET {{Siam_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
