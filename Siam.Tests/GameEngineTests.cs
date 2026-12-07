@@ -13,7 +13,7 @@ namespace Siam.Tests
             var state = GameState.CreateInitial();
             var engine = new GameEngine();
 
-            state.Board[2, 0] = new Piece
+            state.Board[2][0] = new Piece
             {
                 Type = PieceType.Elephant,
                 Owner = PlayerSide.Elephant,
@@ -35,21 +35,21 @@ namespace Siam.Tests
             var state = new GameState();
             var engine = new GameEngine();
 
-            state.Board[2, 0] = new Piece
+            state.Board[2][0] = new Piece
             {
                 Type = PieceType.Elephant,
                 Owner = PlayerSide.Elephant,
                 Facing = Direction.East
             };
 
-            state.Board[2, 1] = new Piece
+            state.Board[2][1] = new Piece
             {
                 Type = PieceType.Elephant,
                 Owner = PlayerSide.Elephant,
                 Facing = Direction.East
             };
 
-            state.Board[2, 2] = new Piece { Type = PieceType.Mountain };
+            state.Board[2][2] = new Piece { Type = PieceType.Mountain };
 
             var action = new MoveAction
             {
@@ -59,7 +59,7 @@ namespace Siam.Tests
 
             var result = engine.ApplyAction(state, action);
 
-            Assert.NotNull(result.Board[2, 3]);
+            Assert.NotNull(result.Board[2][3]);
         }
 
         [Fact]
@@ -76,7 +76,7 @@ namespace Siam.Tests
 
             var result = engine.ApplyAction(state, action);
 
-            Assert.NotNull(result.Board[2, 1]);
+            Assert.NotNull(result.Board[2][1]);
         }
 
         [Fact]
@@ -85,21 +85,21 @@ namespace Siam.Tests
             var state = new GameState();
             var engine = new GameEngine();
 
-            state.Board[2, 2] = new Piece
+            state.Board[2][2] = new Piece
             {
                 Type = PieceType.Elephant,
                 Owner = PlayerSide.Elephant,
                 Facing = Direction.East
             };
 
-            state.Board[2, 3] = new Piece
+            state.Board[2][3] = new Piece
             {
                 Type = PieceType.Elephant,
                 Owner = PlayerSide.Elephant,
                 Facing = Direction.East
             };
 
-            state.Board[2, 4] = new Piece
+            state.Board[2][4] = new Piece
             {
                 Type = PieceType.Mountain
             };
@@ -121,11 +121,11 @@ namespace Siam.Tests
             var state = new GameState();
             var engine = new GameEngine();
 
-            state.Board[0, 0] = new Piece { Type = PieceType.Elephant, Owner = PlayerSide.Elephant, Facing = Direction.South };
-            state.Board[0, 1] = new Piece { Type = PieceType.Elephant, Owner = PlayerSide.Elephant, Facing = Direction.South };
-            state.Board[0, 2] = new Piece { Type = PieceType.Elephant, Owner = PlayerSide.Elephant, Facing = Direction.South };
-            state.Board[0, 3] = new Piece { Type = PieceType.Elephant, Owner = PlayerSide.Elephant, Facing = Direction.South };
-            state.Board[0, 4] = new Piece { Type = PieceType.Elephant, Owner = PlayerSide.Elephant, Facing = Direction.South };
+            state.Board[0][0] = new Piece { Type = PieceType.Elephant, Owner = PlayerSide.Elephant, Facing = Direction.South };
+            state.Board[0][1] = new Piece { Type = PieceType.Elephant, Owner = PlayerSide.Elephant, Facing = Direction.South };
+            state.Board[0][2] = new Piece { Type = PieceType.Elephant, Owner = PlayerSide.Elephant, Facing = Direction.South };
+            state.Board[0][3] = new Piece { Type = PieceType.Elephant, Owner = PlayerSide.Elephant, Facing = Direction.South };
+            state.Board[0][4] = new Piece { Type = PieceType.Elephant, Owner = PlayerSide.Elephant, Facing = Direction.South };
 
             var action = new EnterAction
             {
@@ -161,21 +161,21 @@ namespace Siam.Tests
             var state = new GameState();
             var engine = new GameEngine();
 
-            state.Board[2, 0] = new Piece
+            state.Board[2][0] = new Piece
             {
                 Type = PieceType.Elephant,
                 Owner = PlayerSide.Elephant,
                 Facing = Direction.North
             };
 
-            state.Board[2, 1] = new Piece
+            state.Board[2][1] = new Piece
             {
                 Type = PieceType.Elephant,
                 Owner = PlayerSide.Elephant,
                 Facing = Direction.East
             };
 
-            state.Board[2, 2] = new Piece
+            state.Board[2][2] = new Piece
             {
                 Type = PieceType.Mountain
             };
@@ -195,14 +195,14 @@ namespace Siam.Tests
             var state = new GameState();
             var engine = new GameEngine();
 
-            state.Board[2, 1] = new Piece
+            state.Board[2][1] = new Piece
             {
                 Type = PieceType.Elephant,
                 Owner = PlayerSide.Elephant,
                 Facing = Direction.East
             };
 
-            state.Board[2, 2] = new Piece
+            state.Board[2][2] = new Piece
             {
                 Type = PieceType.Rhino,
                 Owner = PlayerSide.Rhino,
@@ -224,7 +224,7 @@ namespace Siam.Tests
             var state = new GameState();
             var engine = new GameEngine();
 
-            state.Board[2, 2] = new Piece
+            state.Board[2][2] = new Piece
             {
                 Type = PieceType.Elephant,
                 Owner = PlayerSide.Elephant,
@@ -240,9 +240,9 @@ namespace Siam.Tests
 
             var result = engine.ApplyAction(state, action);
 
-            Assert.Null(result.Board[2, 2]);
-            Assert.NotNull(result.Board[2, 3]);
-            Assert.Equal(Direction.North, result.Board[2, 3]!.Facing);
+            Assert.Null(result.Board[2][2]);
+            Assert.NotNull(result.Board[2][3]);
+            Assert.Equal(Direction.North, result.Board[2][3]!.Facing);
             Assert.Equal(PlayerSide.Rhino, result.CurrentPlayer);
         }
 
@@ -252,35 +252,35 @@ namespace Siam.Tests
             var state = new GameState();
             var engine = new GameEngine();
 
-            state.Board[2, 0] = new Piece
+            state.Board[2][0] = new Piece
             {
                 Type = PieceType.Elephant,
                 Owner = PlayerSide.Elephant,
                 Facing = Direction.East
             };
 
-            state.Board[2, 1] = new Piece
+            state.Board[2][1] = new Piece
             {
                 Type = PieceType.Elephant,
                 Owner = PlayerSide.Elephant,
                 Facing = Direction.East
             };
 
-            state.Board[2, 2] = new Piece
+            state.Board[2][2] = new Piece
             {
                 Type = PieceType.Elephant,
                 Owner = PlayerSide.Elephant,
                 Facing = Direction.East
             };
 
-            state.Board[2, 3] = new Piece
+            state.Board[2][3] = new Piece
             {
                 Type = PieceType.Elephant,
                 Owner = PlayerSide.Elephant,
                 Facing = Direction.East
             };
 
-            state.Board[2, 4] = new Piece
+            state.Board[2][4] = new Piece
             {
                 Type = PieceType.Mountain
             };

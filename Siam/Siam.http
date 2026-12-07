@@ -1,6 +1,14 @@
-@Siam_HostAddress = http://localhost:5256
+@host = http://localhost:5256
+@matchId = paste-a-match-id-here
 
-GET {{Siam_HostAddress}}/weatherforecast/
-Accept: application/json
+### Create a match and copy its id into matchId above
+POST {{host}}/matches
 
-###
+### Retrieve the current board
+GET {{host}}/matches/{{matchId}}
+
+### Enter an elephant at the west edge
+POST {{host}}/matches/{{matchId}}/actions
+Content-Type: application/json
+
+{"actionType":"enter","position":{"row":2,"col":0},"facing":"East"}

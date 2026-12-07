@@ -63,3 +63,9 @@ out/
 # -----------------------
 *.swp
 *.tmp
+
+node_modules/
+dist/
+*.tsbuildinfo
+/siam-ui/vite.config.js
+/siam-ui/vite.config.d.ts

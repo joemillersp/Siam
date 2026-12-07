@@ -4,11 +4,6 @@ type PlayerSide = 'Elephant' | 'Rhino'
 type Direction = 'North' | 'South' | 'East' | 'West'
 type PieceType = 'Elephant' | 'Rhino' | 'Mountain'
 
-type Position = {
-  row: number
-  col: number
-}
-
 type Piece = {
   type: PieceType
   owner: PlayerSide | null
@@ -121,7 +116,7 @@ function App() {
       <div className="topbar">
         <div>
           <h1>Siam UI</h1>
-          <p>Minimal board viewer + action runner for your API.</p>
+          <p>Start a match, inspect the board, and submit a move.</p>
         </div>
         <div className="controls-row">
           <button onClick={createMatch} disabled={busy}>New Match</button>
