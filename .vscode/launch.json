@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Play Siam",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://127.0.0.1:5173",
+      "webRoot": "${workspaceFolder}/siam-ui",
+      "userDataDir": "${workspaceFolder}/.siam/edge-profile",
+      "preLaunchTask": "Siam: start",
+      "postDebugTask": "Siam: stop"
+    }
+  ]
+}

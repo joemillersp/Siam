@@ -5,6 +5,75 @@ namespace Siam.Game.Engine;
 
 public class GameEngine
 {
+    // Validate previews with the same rules as submitted turns, on isolated boards.
+    public IReadOnlyList<GameAction> GetLegalActions(GameState state)
+    {
+        if (state.Winner != null)
+            return Array.Empty<GameAction>();
+
+        var legalActions = new List<GameAction>();
+        foreach (var candidate in GetCandidates(state))
+        {
+            try
+            {
+                ApplyAction(state.Clone(), candidate);
+                legalActions.Add(candidate);
+            }
+            catch (Exception ex) when (ex.GetType() == typeof(Exception))
+            {
+                // The engine rejects this candidate. Unexpected runtime errors still surface.
+            }
+        }
+
+        return legalActions;
+    }
+
+    private IEnumerable<GameAction> GetCandidates(GameState state)
+    {
+        var directions = Enum.GetValues<Direction>();
+        for (var row = 0; row < 5; row++)
+        {
+            for (var col = 0; col < 5; col++)
+            {
+                var position = new Position(row, col);
+                if (IsEdge(position))
+                {
+                    foreach (var direction in directions)
+                    {
+                        if (IsFacingIntoBoard(position, direction))
+                            yield return new EnterAction { Position = position, Facing = direction };
+                    }
+                }
+
+                var piece = state.Board[row][col];
+                if (piece?.Owner != state.CurrentPlayer)
+                    continue;
+
+                foreach (var direction in directions)
+                {
+                    if (direction != piece.Facing)
+                        yield return new RotateAction { Position = position, Facing = direction };
+
+                    var destination = GetNextPosition(position, direction);
+                    if (!IsInBounds(destination))
+                        continue;
+
+                    yield return new MoveAction { From = position, To = destination };
+                    foreach (var facing in directions)
+                    {
+                        if (facing != piece.Facing)
+                            yield return new MoveAndRotateAction
+                            {
+                                From = position,
+                                To = destination,
+                                Facing = facing
+                            };
+                    }
+                }
+            }
+        }
+    }
+
     public GameState ApplyAction(GameState state, GameAction action)
     {
         if (state.Winner != null)

@@ -23,7 +23,7 @@ public class MatchesController : ControllerBase
     public IActionResult CreateMatch()
     {
         var match = _store.Create();
-        return Ok(match);
+        return Ok(CreateResponse(match));
     }
 
     [HttpGet("{id:guid}")]
@@ -34,7 +34,8 @@ public class MatchesController : ControllerBase
         if (match == null)
             return NotFound();
 
-        return Ok(match);
+        lock (match)
+            return Ok(CreateResponse(match));
     }
 
     [HttpPost("{id:guid}/actions")]
@@ -45,17 +46,44 @@ public class MatchesController : ControllerBase
         if (match == null)
             return NotFound();
 
-        try
+        lock (match)
         {
-            var action = MapAction(request);
-            match.State = _engine.ApplyAction(match.State, action);
-            return Ok(match);
-        }
-        catch (Exception ex)
-        {
-            return BadRequest(new { error = ex.Message });
+            try
+            {
+                var action = MapAction(request);
+                // A rejected action must not leave a partially modified live match.
+                match.State = _engine.ApplyAction(match.State.Clone(), action);
+                return Ok(CreateResponse(match));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { error = ex.Message });
+            }
         }
     }
+
+    private object CreateResponse(Match match)
+    {
+        var state = match.State.Clone();
+        return new
+        {
+            match.Id,
+            State = state,
+            LegalActions = _engine.GetLegalActions(state).Select(ToRequest).ToArray()
+        };
+    }
+
+    private static SubmitActionRequest ToRequest(GameAction action) => action switch
+    {
+        EnterAction a => new() { ActionType = "enter", Position = a.Position, Facing = a.Facing },
+        MoveAction a => new() { ActionType = "move", From = a.From, To = a.To },
+        RotateAction a => new() { ActionType = "rotate", Position = a.Position, Facing = a.Facing },
+        MoveAndRotateAction a => new()
+        {
+            ActionType = "moveandrotate", From = a.From, To = a.To, Facing = a.Facing
+        },
+        _ => throw new InvalidOperationException("Unknown action")
+    };
 
     private static GameAction MapAction(SubmitActionRequest request)
     {
